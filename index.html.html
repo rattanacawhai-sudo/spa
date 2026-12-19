@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จองคิวบริการ | Rattana Nail & Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- LINE LIFF SDK -->
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    :root {
+      --primary: #e86ca0;
+      --primary-dark: #c93b7b;
+      --primary-soft: #fff0f6;
+      --bg: #fff5f9;
+      --card: #ffffff;
+      --text: #4a2d3b;
+      --muted: #946c7e;
+      --border: #f8d4e3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at top, #ffe6f0 0%, #fff5f9 45%);
+      color: var(--text);
+      padding-bottom: 105px;
+      line-height: 1.5;
+    }
+
+    .header {
+      background: linear-gradient(180deg, #ffd6e7 0%, #ffeef5 100%);
+      color: var(--text);
+      text-align: center;
+      padding: 26px 16px 32px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 6px 20px rgba(232, 108, 160, 0.14);
+    }
+
+    .logo-wrap {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 5px;
+      box-shadow: 0 6px 18px rgba(201, 59, 123, 0.18);
+      border: 3px solid #ffc2dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      letter-spacing: 0.2px;
+    }
+
+    .header p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: -16px auto 0;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(232, 108, 160, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+    }
+
+    .card-title .req {
+      color: #e86ca0;
+      font-size: 0.78rem;
+      font-weight: 400;
+      margin-left: auto;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fffafd;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(232, 108, 160, 0.15);
+      background: #ffffff;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .options-grid.cols-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .option-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      transition: all 0.15s ease;
+      background: #fff;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      border-color: #f3a6c8;
+      background: #fff9fc;
+    }
+
+    .option-item input {
+      accent-color: var(--primary-dark);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-item:has(input:checked) {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+      font-weight: 500;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(232, 108, 160, 0.12);
+    }
+
+    .sub-group {
+      margin-bottom: 14px;
+    }
+
+    .sub-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 250, 252, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 18px rgba(232, 108, 160, 0.15);
+      border-top: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .footer-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #ec70a5 0%, #d44284 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(212, 66, 132, 0.3);
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.95;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .summary-count {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo-wrap">
+      <img src="logo.jpg" alt="Rattana Nail & Spa">
+    </div>
+    <h1>Rattana Nail & Spa</h1>
+    <p>เลือกสาขาและบริการที่ต้องการ แล้วกดส่งจองคิวได้เลยค่ะ 🌸</p>
+  </header>
+
+  <main class="container">
+    <form id="bookingForm">
+
+      <div class="card">
+        <div class="card-title">⏰ วัน / เวลา และข้อมูลผู้จอง <span class="req">*จำเป็น</span></div>
+        <div class="row-2 input-group">
+          <div>
+            <label for="bookDate">วันที่ต้องการจอง</label>
+            <input type="date" id="bookDate" required>
+          </div>
+          <div>
+            <label for="bookTime">เวลาที่สะดวก</label>
+            <input type="time" id="bookTime" required>
+          </div>
+        </div>
+        <div class="row-2 input-group">
+          <div>
+            <label for="customerName">ชื่อเล่น</label>
+            <input type="text" id="customerName" placeholder="เช่น คุณเมย์" required>
+          </div>
+          <div>
+            <label for="customerPhone">เบอร์โทรศัพท์</label>
+            <input type="tel" id="customerPhone" placeholder="08x-xxx-xxxx">
+          </div>
+        </div>
+        <div class="row-2 input-group">
+          <div>
+            <label for="guestCount">จำนวนท่าน</label>
+            <select id="guestCount">
+              <option value="1 ท่าน">1 ท่าน</option>
+              <option value="2 ท่าน">2 ท่าน</option>
+              <option value="3 ท่าน">3 ท่าน</option>
+              <option value="4 ท่านขึ้นไป">4 ท่านขึ้นไป</option>
+            </select>
+          </div>
+          <div>
+            <label for="staffName">ช่างที่ต้องการ (ถ้ามี)</label>
+            <input type="text" id="staffName" placeholder="ไม่ระบุก็ได้ค่ะ">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏡 เลือกสาขาที่ต้องการใช้บริการ <span class="req">*เลือก 1 สาขา</span></div>
+        <div class="options-grid">
+          <label class="option-item"><input type="radio" name="branch" value="สาขา The Next สะพานสี่" required> สาขา The Next สะพานสี่</label>
+          <label class="option-item"><input type="radio" name="branch" value="สาขา Life City Park"> สาขา Life City Park</label>
+          <label class="option-item"><input type="radio" name="branch" value="ร้านทำเล็บ ปั๊ม ปตท. ปากร่วม บ่อวิน"> ร้านทำเล็บ ปั๊ม ปตท. ปากร่วม บ่อวิน</label>
+          <label class="option-item"><input type="radio" name="branch" value="ร้านทำผม ปั๊ม ปตท."> ร้านทำผม ปั๊ม ปตท.</label>
+          <label class="option-item"><input type="radio" name="branch" value="สาขา พัทยากลางสาย 2"> สาขา พัทยากลางสาย 2</label>
+          <label class="option-item"><input type="radio" name="branch" value="สาขา ปลวกแดง"> สาขา ปลวกแดง</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✨ เลือกบริการที่ต้องการ <span class="req">*เลือกได้หลายรายการ</span></div>
+
+        <div class="sub-group">
+          <div class="sub-title">💅 งานเล็บ</div>
+          <div class="options-grid cols-2">
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานเล็บ" value="ล้างสี / ถอดเล็บ"> ล้างสี / ถอดเล็บ</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานเล็บ" value="ต่อเล็บ"> ต่อเล็บ</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานเล็บ" value="ทาสีเจล (สีเรียบ)"> ทาสีเจล (สีเรียบ)</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานเล็บ" value="เพ้นท์ลาย"> เพ้นท์ลาย</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานเล็บ" value="ตัดหนังมือ"> ตัดหนังมือ</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานเล็บ" value="ตัดหนังเท้า"> ตัดหนังเท้า</label>
+          </div>
+        </div>
+
+        <div class="sub-group">
+          <div class="sub-title">🧖‍♀️ งานสปา</div>
+          <div class="options-grid cols-2">
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานสปา" value="สปามือ"> สปามือ</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานสปา" value="สปาเท้า"> สปาเท้า</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานสปา" value="สปามือ + สปาเท้า"> สปามือ + สปาเท้า</label>
+          </div>
+        </div>
+
+        <div class="sub-group">
+          <div class="sub-title">👁️ งานขนตา</div>
+          <div class="options-grid cols-2">
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานขนตา" value="ต่อขนตา"> ต่อขนตา</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานขนตา" value="ถอดขนตา"> ถอดขนตา</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานขนตา" value="ลิฟติ้งขนตา (Lifting)"> ลิฟติ้งขนตา</label>
+          </div>
+        </div>
+
+        <div class="sub-group">
+          <div class="sub-title">🛁 งานขัดผิว</div>
+          <div class="options-grid cols-2">
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานขัดผิว" value="ระเบิดขี้ไคล"> ระเบิดขี้ไคล</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานขัดผิว" value="ระเบิดขี้ไคล + แช่น้ำ"> ระเบิดขี้ไคล + แช่น้ำ</label>
+          </div>
+        </div>
+
+        <div class="sub-group">
+          <div class="sub-title">✨ งาน Wax</div>
+          <div class="options-grid cols-2">
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งาน Wax" value="คิ้ว"> คิ้ว</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งาน Wax" value="แขน"> แขน</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งาน Wax" value="ขา"> ขา</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งาน Wax" value="รักแร้"> รักแร้</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งาน Wax" value="Bikini"> Bikini</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งาน Wax" value="Brazilian"> Brazilian</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งาน Wax" value="Hollywood"> Hollywood</label>
+          </div>
+        </div>
+
+        <div class="sub-group">
+          <div class="sub-title">💆‍♀️ นวดหน้า</div>
+          <div class="options-grid cols-2">
+            <label class="option-item"><input type="checkbox" name="service" data-cat="นวดหน้า" value="ผลิตภัณฑ์กุหลาบ"> กุหลาบ</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="นวดหน้า" value="ผลิตภัณฑ์ Covermark"> Covermark</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="นวดหน้า" value="ผลิตภัณฑ์ Shiseido"> Shiseido</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="นวดหน้า" value="ผลิตภัณฑ์ Biotherm"> Biotherm</label>
+          </div>
+        </div>
+
+        <div class="sub-group">
+          <div class="sub-title">💇‍♀️ งานผม</div>
+          <div class="options-grid cols-2">
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานผม" value="สระไดร์"> สระไดร์</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานผม" value="ทรีทเม้นท์"> ทรีทเม้นท์</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานผม" value="เชื่อมแกนผม"> เชื่อมแกนผม</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานผม" value="นวดศีรษะ"> นวดศีรษะ</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานผม" value="ย้อมสีธรรมชาติ"> ย้อมสีธรรมชาติ</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานผม" value="ยืดผม"> ยืดผม</label>
+            <label class="option-item"><input type="checkbox" name="service" data-cat="งานผม" value="ตัดผม"> ตัดผม</label>
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </main>
+
+  <div class="sticky-footer">
+    <div class="footer-inner">
+      <div class="summary-count" id="summaryCount">กรุณาเลือกสาขาและบริการที่ต้องการ</div>
+      <button type="button" class="btn-submit" id="submitBtn">
+        📩 ส่งจองคิวเข้าแชท LINE
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const LINE_OA_ID = "@qdp7890u";
+    const LIFF_ID = "YOUR_LIFF_ID_HERE";
+
+    let isLiffReady = false;
+
+    const dateInput = document.getElementById('bookDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    async function initLiff() {
+      if (!LIFF_ID || LIFF_ID === "YOUR_LIFF_ID_HERE") return;
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        isLiffReady = true;
+      } catch (err) {
+        console.warn("LIFF init failed, fallback to URL scheme:", err);
+      }
+    }
+    initLiff();
+
+    const checkboxes = document.querySelectorAll('input[name="service"]');
+    const summaryCount = document.getElementById('summaryCount');
+
+    function updateSummary() {
+      const checked = document.querySelectorAll('input[name="service"]:checked').length;
+      const branch = document.querySelector('input[name="branch"]:checked');
+      if (checked === 0 && !branch) {
+        summaryCount.textContent = "กรุณาเลือกสาขาและบริการที่ต้องการ";
+      } else {
+        const branchText = branch ? `สาขา: ${branch.value}` : "ยังไม่เลือกสาขา";
+        summaryCount.textContent = `${branchText} | เลือกแล้ว ${checked} บริการ`;
+      }
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateSummary));
+    document.querySelectorAll('input[name="branch"]').forEach(rb => rb.addEventListener('change', updateSummary));
+
+    document.getElementById('submitBtn').addEventListener('click', async () => {
+      const bookDate = document.getElementById('bookDate').value;
+      const bookTime = document.getElementById('bookTime').value;
+      const customerName = document.getElementById('customerName').value.trim();
+      const customerPhone = document.getElementById('customerPhone').value.trim();
+      const guestCount = document.getElementById('guestCount').value;
+      const staffName = document.getElementById('staffName').value.trim() || "ไม่ระบุ";
+      const branchEl = document.querySelector('input[name="branch"]:checked');
+      const selectedServices = document.querySelectorAll('input[name="service"]:checked');
+
+      if (!bookDate || !bookTime || !customerName) {
+        alert("กรุณากรอกวันที่ เวลา และชื่อเล่น ให้ครบถ้วนนะคะ");
+        return;
+      }
+      if (!branchEl) {
+        alert("กรุณาเลือกสาขาที่ต้องการใช้บริการค่ะ");
+        return;
+      }
+      if (selectedServices.length === 0) {
+        alert("กรุณาเลือกบริการอย่างน้อย 1 รายการค่ะ");
+        return;
+      }
+
+      const [y, m, d] = bookDate.split('-');
+      const formattedDate = `${d}/${m}/${parseInt(y) + 543}`;
+
+      const grouped = {};
+      selectedServices.forEach(el => {
+        const cat = el.getAttribute('data-cat');
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push(el.value);
+      });
+
+      const catIcons = {
+        "งานเล็บ": "💅",
+        "งานสปา": "🧖‍♀️",
+        "งานขนตา": "👁️",
+        "งานขัดผิว": "🛁",
+        "งาน Wax": "✨",
+        "นวดหน้า": "💆‍♀️",
+        "งานผม": "💇‍♀️"
+      };
+
+      let serviceLines = "";
+      for (const [cat, items] of Object.entries(grouped)) {
+        serviceLines += `\n${catIcons[cat] || "•"} ${cat}\n`;
+        items.forEach(item => {
+          serviceLines += `✅ ${item}\n`;
+        });
+      }
+
+      let message = `📋 แจ้งรายละเอียดจองคิวค่ะ\n`;
+      message += `👤 ชื่อ: ${customerName} (${guestCount})\n`;
+      if (customerPhone) message += `📞 เบอร์โทร: ${customerPhone}\n`;
+      message += `⏰ วัน/เวลา: ${formattedDate} เวลา ${bookTime} น.\n`;
+      message += `✂️ ช่างที่ต้องการ: ${staffName}\n`;
+      message += `\n🏡 สาขาที่เลือก\n✅ ${branchEl.value}\n`;
+      message += serviceLines;
+      message += `\nรบกวนแอดมินเช็กคิวให้หน่อยนะคะ 🙏✨`;
+
+      if (isLiffReady && liff.isInClient()) {
+        try {
+          await liff.sendMessages([{ type: 'text', text: message }]);
+          liff.closeWindow();
+          return;
+        } catch (err) {
+          console.error("sendMessages failed:", err);
+        }
+      }
+
+      const encodedMsg = encodeURIComponent(message);
+      const lineUrl = `https://line.me/R/oaMessage/${LINE_OA_ID}/?${encodedMsg}`;
+      window.location.href = lineUrl;
+    });
+  </script>
+</body>
+</html>
